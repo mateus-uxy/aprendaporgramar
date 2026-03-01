@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - CodeForge Academy</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "accent": "#ff6b00",
+                        "background": "#050505",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-inter h-screen flex flex-col items-center justify-center p-6">
+
+    <div class="w-full max-w-2xl bg-[#0a0a0a] border border-zinc-900 rounded-[3rem] p-10 md:p-16 space-y-12">
+        <header class="flex items-center justify-between border-b border-zinc-900 pb-8">
+            <div class="flex flex-col gap-2">
+                <h1 class="text-4xl font-black italic tracking-tighter uppercase">Configurações</h1>
+                <p class="text-zinc-500 font-medium tracking-tight">Gerencie seu perfil e sua conta na Forja.</p>
+            </div>
+            <button onclick="window.location.href='dashboard.html'" class="text-zinc-500 hover:text-white">
+                <span class="material-symbols-outlined text-4xl">close</span>
+            </button>
+        </header>
+
+        <section class="space-y-8">
+            <div class="flex items-center gap-8 p-8 bg-zinc-900/30 rounded-3xl border border-zinc-900">
+                <div
+                    class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center border border-primary/20 text-primary">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <h2 id="userName" class="text-2xl font-black text-white">Carregando...</h2>
+                    <p id="userEmail" class="text-zinc-500 font-bold uppercase text-xs tracking-widest mt-1">USUÁRIO
+                        RECRUTA</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div
+                    class="p-8 bg-zinc-900/30 rounded-3xl border border-zinc-900 hover:border-primary/20 transition-all">
+                    <p class="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-4">Seu Plano</p>
+                    <div class="flex items-center justify-between">
+                        <span id="tierLabel"
+                            class="text-xl font-black text-white italic uppercase tracking-tighter">FREE</span>
+                        <div id="daysLeft" class="text-[10px] font-bold text-zinc-500 uppercase">Acesso Eterno</div>
+                    </div>
+                </div>
+                <div
+                    class="p-8 bg-zinc-900/30 rounded-3xl border border-zinc-900 hover:border-primary/20 transition-all">
+                    <p class="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-4">Progresso Total</p>
+                    <div class="flex items-center gap-4">
+                        <span id="totalXp" class="text-xl font-black text-emerald-500">0 XP</span>
+                        <span class="text-zinc-800">|</span>
+                        <span id="streakCount" class="text-sm font-bold text-white uppercase italic">0 DIAS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pt-8 border-t border-zinc-900 flex justify-between">
+            <button onclick="api.logout()"
+                class="text-red-500/50 hover:text-red-500 font-black uppercase tracking-widest text-xs transition-colors">Encerrar
+                Sessão</button>
+            <div class="flex gap-4">
+                <button onclick="window.location.href='certificados.html'"
+                    class="bg-zinc-900 text-white px-10 h-14 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-zinc-800 transition-all border border-zinc-800">Certificados</button>
+                <button onclick="window.location.href='dashboard.html'"
+                    class="bg-primary text-white px-10 h-14 rounded-2xl font-black uppercase tracking-widest text-xs shadow-lg shadow-primary/20">Dashboard</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/api.js?v=999v10"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const user = await api.getMe();
+                document.getElementById('userName').textContent = user.email.split('@')[0];
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('tierLabel').textContent = user.subscription_tier.value || user.subscription_tier;
+                document.getElementById('totalXp').textContent = `${user.xp} XP`;
+                document.getElementById('streakCount').textContent = `${user.streak} DIAS`;
+
+                const tier = (user.subscription_tier.value || user.subscription_tier).toLowerCase();
+                if (tier !== 'free') {
+                    document.getElementById('daysLeft').textContent = `${user.days_remaining} dias restantes`;
+                    document.getElementById('tierLabel').className = "text-xl font-black italic uppercase tracking-tighter " + (tier === 'premium' ? 'text-amber-500' : 'text-primary');
+                }
+            } catch (err) {
+                console.error(err);
+                api.logout();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,700 @@
+[2026-03-01 14:00:52.698623] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+print(vidas)... | Out: 3
+ | Err: 
+[2026-03-01 14:00:52.999344] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+print(vidas)... | Out: 3
+ | Err: 
+[2026-03-01 14:01:14.109567] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+print(jogador)... | Out: Gabriel
+ | Err: 
+[2026-03-01 14:01:14.156633] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+print(jogador)... | Out: Gabriel
+ | Err: 
+[2026-03-01 14:01:27.564894] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+... | Out:  | Err: 
+[2026-03-01 14:01:27.869893] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3
+... | Out:  | Err: 
+[2026-03-01 14:02:54.235415] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:02:54.322943] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:05:24.732217] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:05:24.791130] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:14:55.948595] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3... | Out:  | Err: 
+[2026-03-01 14:14:56.248289] Lesson 1 | Code: jogador = "Gabriel"
+vidas = 3... | Out:  | Err: 
+[2026-03-01 14:18:32.262663] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:18:32.317833] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:19:19.986282] Lesson 2 | Code: # O programa pergunta ao usuário
+nome_favorito = i... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:19:25.017080] Lesson 2 | Code: # O programa pergunta ao usuário
+nome_favorito = i... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:02.808184] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:07.850984] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:13.050609] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:18.165959] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:18.227669] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:20:18.277264] Lesson 1 | Code: # Criando a variável (a caixa com etiqueta)
+nome_d... | Out: ForgeAutomation
+ | Err: 
+[2026-03-01 14:20:30.798846] Lesson 2 | Code: print("Olá!") # A Boca
+nome = input("Quem é você? ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:35.830737] Lesson 2 | Code: print("Olá!") # A Boca
+nome = input("Quem é você? ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:47.713486] Lesson 2 | Code: print("Olá!") # A Boca
+nome = input("Quem é você? ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:52.758460] Lesson 2 | Code: print("Olá!") # A Boca
+nome = input("Quem é você? ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:20:57.807169] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:21:02.827253] Lesson 2 | Code: print("Olá!")  # A Boca
+
+nome_favorito = input("Qu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:29:19.981881] Lesson 3 | Code: if idade >= 18:
+    print("Pode Entrar")
+else:
+   ... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpi2zgt9qn.py", line 2, in <module>
+    if idade >= 18:
+       ^^^^^
+NameError: name 'idade' is not defined
+
+[2026-03-01 14:29:20.331222] Lesson 3 | Code: if idade >= 18:
+    print("Pode Entrar")
+else:
+   ... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpq43cnghc.py", line 2, in <module>
+    if idade >= 18:
+       ^^^^^
+NameError: name 'idade' is not defined
+
+[2026-03-01 14:38:03.101404] Lesson 2 | Code: # A Boca (fala com o usuário)
+nome_favorito = inpu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:38:08.126331] Lesson 2 | Code: # A Boca (fala com o usuário)
+nome_favorito = inpu... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 14:40:33.978129] Lesson 5 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:40:34.304194] Lesson 5 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:40:45.221757] Lesson 1 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:40:45.269148] Lesson 1 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:40:51.226003] Lesson 2 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:40:51.555243] Lesson 2 | Code: # Em vez de input, você pode definir a variável pa... | Out: Nome favorito: Python
+ | Err: 
+[2026-03-01 14:41:29.345678] Lesson 3 | Code: saldo = 50
+
+if saldo > 20:
+    print("Compra Autor... | Out: Compra Autorizada
+ | Err: 
+[2026-03-01 14:41:29.680216] Lesson 3 | Code: saldo = 50
+
+if saldo > 20:
+    print("Compra Autor... | Out: Compra Autorizada
+ | Err: 
+[2026-03-01 14:42:03.284904] Lesson 4 | Code: ferramentas = ["Martelo", "Picareta"]
+
+print(ferra... | Out: ['Martelo', 'Picareta']
+ | Err: 
+[2026-03-01 14:42:03.639663] Lesson 4 | Code: ferramentas = ["Martelo", "Picareta"]
+
+print(ferra... | Out: ['Martelo', 'Picareta']
+ | Err: 
+[2026-03-01 15:25:16.711655] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2 
+... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:25:16.770487] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2 
+... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:25:48.069856] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2 
+pri... | Out: Texto que você quer mostrar
+ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:25:48.381921] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2 
+pri... | Out: Texto que você quer mostrar
+ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:26:20.771833] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"... | Out:  | Err: 
+[2026-03-01 15:26:21.095753] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"... | Out:  | Err: 
+[2026-03-01 15:26:46.189129] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"
+mateus = ... | Out:  | Err: 
+[2026-03-01 15:26:46.235033] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"
+mateus = ... | Out:  | Err: 
+[2026-03-01 15:27:02.738602] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"
+mateus = ... | Out: 2
+ | Err: 
+[2026-03-01 15:27:03.078202] Lesson 6 | Code: nome_da_variavel = "Valor da Informação"
+mateus = ... | Out: 2
+ | Err: 
+[2026-03-01 15:29:22.032143] Lesson 7 | Code: arquivos_limpos = 10
+espaco_liberado = 1.5
+print(e... | Out: 1.5
+ | Err: 
+[2026-03-01 15:29:22.331665] Lesson 7 | Code: arquivos_limpos = 10
+espaco_liberado = 1.5
+print(e... | Out: 1.5
+ | Err: 
+[2026-03-01 15:29:50.524609] Lesson 7 | Code: arquivos_totais = 100
+arquivos_limpos = 0
+
+print("... | Out: Total de arquivos: 100
+ | Err: 
+[2026-03-01 15:29:50.574555] Lesson 7 | Code: arquivos_totais = 100
+arquivos_limpos = 0
+
+print("... | Out: Total de arquivos: 100
+ | Err: 
+[2026-03-01 15:36:09.511706] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+# Pergunta a... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:14.561612] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+# Pergunta a... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:30.282556] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+
+
+
+# Mostra ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:35.327373] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+
+
+
+# Mostra ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:40.357573] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+
+
+
+# Mostra ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:45.404654] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+
+
+
+# Mostra ... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:51.501771] Lesson 8 | Code: 
+# Pergunta ao usuário
+pasta = input("Qual é o nom... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:36:56.557398] Lesson 8 | Code: 
+# Pergunta ao usuário
+pasta = input("Qual é o nom... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:37:24.015665] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print("Diret... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:37:29.058157] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print("Diret... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:37:47.952014] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print(respos... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:37:52.970279] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print(respos... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:38:49.417848] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print(respos... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:38:54.461169] Lesson 8 | Code: resposta = input("Qual sua dúvida? ")
+print(respos... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:01.501162] Lesson 8 | Code: # Pergunta ao usuário
+pasta = input("Qual é o nome... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:06.517939] Lesson 8 | Code: # Pergunta ao usuário
+pasta = input("Qual é o nome... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:11.543318] Lesson 8 | Code: # Pergunta ao usuário
+pasta = input("Qual é o nome... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:16.592297] Lesson 8 | Code: # Pergunta ao usuário
+pasta = input("Qual é o nome... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:46.393658] Lesson 8 | Code: # Pergunta ao usuário qual pasta organizar
+diretor... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:40:51.432353] Lesson 8 | Code: # Pergunta ao usuário qual pasta organizar
+diretor... | Out:  | Err: Timeout Error: Execution exceeded 5 seconds.
+[2026-03-01 15:41:14.152908] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:41:14.458181] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:41:28.548789] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2
+prin... | Out: Texto que você quer mostrar
+2
+ | Err: 
+[2026-03-01 15:41:28.596801] Lesson 5 | Code: print("Texto que você quer mostrar")
+erro = 2
+prin... | Out: Texto que você quer mostrar
+2
+ | Err: 
+[2026-03-01 15:42:13.731450] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:42:14.052300] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:42:14.988426] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:42:15.035814] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:42:15.460754] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:42:15.799432] Lesson 5 | Code: erro = 2
+
+# Mostra o texto junto com o valor da va... | Out: Erro encontrado: 2
+ | Err: 
+[2026-03-01 15:43:08.929166] Lesson 5 | Code: # Ligar os motores do sistema
+print("ForgeAutomati... | Out: ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:43:08.976637] Lesson 5 | Code: # Ligar os motores do sistema
+print("ForgeAutomati... | Out: ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:44:09.006750] Lesson 5 | Code: print("Texto que você quer mostrar")... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:44:09.316750] Lesson 5 | Code: print("Texto que você quer mostrar")... | Out: Texto que você quer mostrar
+ | Err: 
+[2026-03-01 15:44:24.203769] Lesson 5 | Code: print("ForgeAutomation Ativo")
+... | Out: ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:44:24.258636] Lesson 5 | Code: print("ForgeAutomation Ativo")
+... | Out: ForgeAutomation Ativo
+ | Err: 
+[2026-03-01 15:57:33.087560] Lesson 21 | Code: # Escreva seu código python aqui
+print("Sua mensag... | Out: Sua mensagem aqui
+ | Err: 
+[2026-03-01 15:57:33.438756] Lesson 21 | Code: # Escreva seu código python aqui
+print("Sua mensag... | Out: Sua mensagem aqui
+ | Err: 
+[2026-03-01 15:57:47.171864] Lesson 21 | Code: # Escreva seu código python aqui
+print("PowerPanel... | Out: PowerPanel: Versao 1.0 Online
+ | Err: 
+[2026-03-01 15:57:47.236023] Lesson 21 | Code: # Escreva seu código python aqui
+print("PowerPanel... | Out: PowerPanel: Versao 1.0 Online
+ | Err: 
+[2026-03-01 16:00:18.362782] Lesson 22 | Code: # Escreva seu código python aqui
+nome_jogador = "M... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpgk6ma8it.py", line 7, in <module>
+    print(carro_modelo)
+          ^^^^^^^^^^^^
+NameError: name 'carro_modelo' is not defined
+
+[2026-03-01 16:00:18.439850] Lesson 22 | Code: # Escreva seu código python aqui
+nome_jogador = "M... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmp1p1tbgg1.py", line 7, in <module>
+    print(carro_modelo)
+          ^^^^^^^^^^^^
+NameError: name 'carro_modelo' is not defined
+
+[2026-03-01 16:01:14.719259] Lesson 22 | Code: # Criando as variáveis
+modelo_carro = "Panto"
+vida... | Out: Carro atual: Panto
+ | Err: 
+[2026-03-01 16:01:15.044838] Lesson 22 | Code: # Criando as variáveis
+modelo_carro = "Panto"
+vida... | Out: Carro atual: Panto
+ | Err: 
+[2026-03-01 16:01:18.370251] Lesson 22 | Code: # Criando as variáveis
+modelo_carro = "Panto"
+vida... | Out: Carro atual: Panto
+ | Err: 
+[2026-03-01 16:01:18.417357] Lesson 22 | Code: # Criando as variáveis
+modelo_carro = "Panto"
+vida... | Out: Carro atual: Panto
+ | Err: 
+[2026-03-01 16:01:50.848709] Lesson 22 | Code: # Cria as variáveis
+modelo_carro = "Panto"
+vida = ... | Out: Panto
+ | Err: 
+[2026-03-01 16:01:51.152727] Lesson 22 | Code: # Cria as variáveis
+modelo_carro = "Panto"
+vida = ... | Out: Panto
+ | Err: 
+[2026-03-01 16:07:29.459357] Lesson 22 | Code: # Escreva seu código python aqui
+nome_jogador = "T... | Out:  | Err: 
+[2026-03-01 16:07:29.514939] Lesson 22 | Code: # Escreva seu código python aqui
+nome_jogador = "T... | Out:  | Err: 
+[2026-03-01 17:11:47.692670] Lesson 15 | Code: # Escreva seu código python aqui
+<div class="bg-em... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpjo2ru2qf.py", line 3
+    <div class="bg-emerald-900/40 p-4 border-l-4 border-emerald-500 rounded">
+    ^
+SyntaxError: invalid syntax
+
+[2026-03-01 17:11:47.763105] Lesson 15 | Code: # Escreva seu código python aqui
+<div class="bg-em... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp1xkyvd56.py", line 3
+    <div class="bg-emerald-900/40 p-4 border-l-4 border-emerald-500 rounded">
+    ^
+SyntaxError: invalid syntax
+
+[2026-03-01 17:12:05.598176] Lesson 15 | Code: <div class="bg-emerald-900/40 p-4 border-l-4 borde... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp3ryz_62s.py", line 6
+    <h3>🧑‍💻 Avaliação:</h3>
+        ^
+SyntaxError: invalid character '🧑' (U+1F9D1)
+
+[2026-03-01 17:12:05.924851] Lesson 15 | Code: <div class="bg-emerald-900/40 p-4 border-l-4 borde... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpylsnqxz5.py", line 6
+    <h3>🧑‍💻 Avaliação:</h3>
+        ^
+SyntaxError: invalid character '🧑' (U+1F9D1)
+
+[2026-03-01 17:35:12.356182] Lesson 1 | Code: # Escreva seu código python aqui
+idade = 20
+saldo ... | Out:  | Err: 
+[2026-03-01 17:35:12.405747] Lesson 1 | Code: # Escreva seu código python aqui
+idade = 20
+saldo ... | Out:  | Err: 
+[2026-03-01 17:35:47.485632] Lesson 1 | Code: # Escreva seu código python aqui
+idade = 20
+saldo ... | Out:  | Err: 
+[2026-03-01 17:35:47.828296] Lesson 1 | Code: # Escreva seu código python aqui
+idade = 20
+saldo ... | Out:  | Err: 
+[2026-03-01 17:35:57.783145] Lesson 1 | Code: # Escreva seu código python aqui
+... | Out:  | Err: 
+[2026-03-01 17:35:57.828363] Lesson 1 | Code: # Escreva seu código python aqui
+... | Out:  | Err: 
+[2026-03-01 17:42:01.171992] Lesson 11 | Code: # Escreva seu código python aqui
+print('oi')... | Out: oi
+ | Err: 
+[2026-03-01 17:42:01.232119] Lesson 11 | Code: # Escreva seu código python aqui
+print('oi')... | Out: oi
+ | Err: 
+[2026-03-01 17:43:02.151274] Lesson 11 | Code: # Escreva seu código python aqui
+print('Seu texto ... | Out: Seu texto aqui
+ | Err: 
+[2026-03-01 17:43:02.202312] Lesson 11 | Code: # Escreva seu código python aqui
+print('Seu texto ... | Out: Seu texto aqui
+ | Err: 
+[2026-03-01 17:43:10.583986] Lesson 11 | Code: # Escreva seu código python aqui
+print(oi)... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpzw5m50no.py", line 3, in <module>
+    print(oi)
+          ^^
+NameError: name 'oi' is not defined
+
+[2026-03-01 17:43:10.889326] Lesson 11 | Code: # Escreva seu código python aqui
+print(oi)... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpksatcskc.py", line 3, in <module>
+    print(oi)
+          ^^
+NameError: name 'oi' is not defined
+
+[2026-03-01 17:43:25.700271] Lesson 11 | Code: # Escreva seu código python aqui
+print('Seu texto ... | Out: Seu texto aqui
+ | Err: 
+[2026-03-01 17:43:25.765781] Lesson 11 | Code: # Escreva seu código python aqui
+print('Seu texto ... | Out: Seu texto aqui
+ | Err: 
+[2026-03-01 17:46:56.497094] Lesson 11 | Code: -- Este é um comentario em LUA. Vários tracinhos s... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpcaretqlm.py", line 2
+    -- Este é um comentario em LUA. Vários tracinhos seguidos não afetam o código!
+            ^
+SyntaxError: invalid syntax
+
+[2026-03-01 17:46:56.832056] Lesson 11 | Code: -- Este é um comentario em LUA. Vários tracinhos s... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpfz7m9k00.py", line 2
+    -- Este é um comentario em LUA. Vários tracinhos seguidos não afetam o código!
+            ^
+SyntaxError: invalid syntax
+
+[2026-03-01 17:47:03.887461] Lesson 11 | Code: 
+print('Logando servidor...')... | Out: Logando servidor...
+ | Err: 
+[2026-03-01 17:47:03.940675] Lesson 11 | Code: 
+print('Logando servidor...')... | Out: Logando servidor...
+ | Err: 
+[2026-03-01 17:47:43.924568] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:47:44.216032] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:47:58.907559] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:47:58.953847] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:48:32.162696] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:48:32.456492] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:48:33.539728] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:48:33.587372] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 17:48:43.694695] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: idade
+ | Err: 
+[2026-03-01 17:48:44.007690] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: idade
+ | Err: 
+[2026-03-01 17:48:49.320677] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpcf8ztwtj.py", line 3, in <module>
+    print(idade)
+          ^^^^^
+NameError: name 'idade' is not defined
+
+[2026-03-01 17:48:49.377126] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out:  | Err: Traceback (most recent call last):
+  File "C:\Users\Servidor\AppData\Local\Temp\tmpooof_eo7.py", line 3, in <module>
+    print(idade)
+          ^^^^^
+NameError: name 'idade' is not defined
+
+[2026-03-01 17:48:58.383531] Lesson 2 | Code: # Mude o número da caixa de 5 para 10
+numero_secre... | Out: 5
+ | Err: 
+[2026-03-01 17:48:58.696109] Lesson 2 | Code: # Mude o número da caixa de 5 para 10
+numero_secre... | Out: 5
+ | Err: 
+[2026-03-01 17:59:19.175539] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 35
+ | Err: 
+[2026-03-01 17:59:19.225320] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 35
+ | Err: 
+[2026-03-01 17:59:50.771394] Lesson 4 | Code: pedaco_1 = 25
+pedaco_2 = 25
+
+resultado = pedaco_1 ... | Out: 50
+ | Err: 
+[2026-03-01 17:59:51.065455] Lesson 4 | Code: pedaco_1 = 25
+pedaco_2 = 25
+
+resultado = pedaco_1 ... | Out: 50
+ | Err: 
+[2026-03-01 18:00:00.033670] Lesson 5 | Code: # Mude os valores
+nome = 'Seu Nome'
+idade = 0
+
+# A... | Out: Nome do Aluno:
+Seu Nome
+Idade:
+0
+ | Err: 
+[2026-03-01 18:00:00.307159] Lesson 5 | Code: # Mude os valores
+nome = 'Seu Nome'
+idade = 0
+
+# A... | Out: Nome do Aluno:
+Seu Nome
+Idade:
+0
+ | Err: 
+[2026-03-01 18:00:28.215519] Lesson 5 | Code: # Mude os valores
+nome = 'Mateus'
+idade = 36
+
+# Ap... | Out: mateus:
+Mateus
+Idade:
+36
+ | Err: 
+[2026-03-01 18:00:28.271428] Lesson 5 | Code: # Mude os valores
+nome = 'Mateus'
+idade = 36
+
+# Ap... | Out: mateus:
+Mateus
+Idade:
+36
+ | Err: 
+[2026-03-01 18:00:50.249781] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 35
+ | Err: 
+[2026-03-01 18:00:50.571444] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 35
+ | Err: 
+[2026-03-01 18:00:58.024230] Lesson 4 | Code: pedaco_1 = 25
+pedaco_2 = 25
+
+resultado = pedaco_1 ... | Out: 50
+ | Err: 
+[2026-03-01 18:00:58.083430] Lesson 4 | Code: pedaco_1 = 25
+pedaco_2 = 25
+
+resultado = pedaco_1 ... | Out: 50
+ | Err: 
+[2026-03-01 18:01:14.481434] Lesson 3 | Code: # Troque o nome Joao por Maria
+nome = 'Maria'
+
+# V... | Out: Maria
+ | Err: 
+[2026-03-01 18:01:14.772899] Lesson 3 | Code: # Troque o nome Joao por Maria
+nome = 'Maria'
+
+# V... | Out: Maria
+ | Err: 
+[2026-03-01 18:01:34.118249] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 50
+ | Err: 
+[2026-03-01 18:01:34.168360] Lesson 4 | Code: # Troque o valor do Pedaço 1 para um número que fa... | Out: 50
+ | Err: 
+[2026-03-01 18:01:59.733586] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Nome do Aluno:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:02:00.035296] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Nome do Aluno:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:02:28.996843] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Lucas:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:02:29.047329] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Lucas:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:02:57.985305] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Lucas:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:02:58.339435] Lesson 5 | Code: # Mude os valores
+nome = 'Lucas'
+idade = 36
+
+# Ape... | Out: Lucas:
+Lucas
+Idade:
+36
+ | Err: 
+[2026-03-01 18:04:09.009382] Lesson 6 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpg8d3i1b3.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:04:09.344909] Lesson 6 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp2vzkdojk.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:04:24.580645] Lesson 6 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpfc4mm4o1.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:04:24.626906] Lesson 6 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpvpkhkokz.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:09:05.910925] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp9irro__l.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:09:05.959411] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp_d1bfp6x.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:35.402723] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpldqymekj.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:35.447953] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp9femgx4h.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:43.959490] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmp704m2rmr.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:44.316219] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmptqgas5lr.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:45.388310] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpmf4hfljv.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:45.434514] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpoo1kn25w.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:46.440897] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpe1qx1yc3.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:10:46.784363] Lesson 10 | Code: class Main {
+    public static void main(String[] ... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpvebbkgw_.py", line 2
+    class Main {
+               ^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:12:26.353560] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 18:12:26.406909] Lesson 1 | Code: # Apenas clique em EXECUTAR CÓDIGO para concluir e... | Out: Caixa de texto
+ | Err: 
+[2026-03-01 18:16:56.930646] Lesson 15 | Code: -- Definindo as variáveis com os valores corretos
+... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpjy9w12aq.py", line 2
+    -- Definindo as variáveis com os valores corretos
+                 ^^
+SyntaxError: invalid syntax
+
+[2026-03-01 18:16:56.993282] Lesson 15 | Code: -- Definindo as variáveis com os valores corretos
+... | Out:  | Err:   File "C:\Users\Servidor\AppData\Local\Temp\tmpgzmf45p9.py", line 2
+    -- Definindo as variáveis com os valores corretos
+                 ^^
+SyntaxError: invalid syntax
+

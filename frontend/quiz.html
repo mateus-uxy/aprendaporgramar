@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Missão - CodeForge</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "accent": "#ff6b00",
+                        "background": "#050505",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-foreground font-inter selection:bg-primary/30 min-h-screen flex flex-col justify-center py-12 px-6 overflow-y-auto custom-scrollbar relative">
+
+    <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 blur-[150px] rounded-full pointer-events-none">
+    </div>
+
+    <div class="max-w-3xl w-full mx-auto relative z-10 space-y-8">
+
+        <button onclick="window.location.href='dashboard.html'"
+            class="text-zinc-500 font-bold hover:text-white transition-colors flex items-center gap-2 mb-8">
+            <span class="material-symbols-outlined text-sm">arrow_back</span> Voltar ao Dashboard
+        </button>
+
+        <div
+            class="bg-[#0a0a0a] border border-zinc-900 rounded-[3rem] p-10 md:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div class="text-center mb-12">
+                <span
+                    class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/20 mb-6">
+                    <span class="material-symbols-outlined text-sm">smart_toy</span> Avaliação Mestra
+                </span>
+                <h1 id="quizTitle"
+                    class="text-4xl md:text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1] mb-4 text-primary">
+                    Carregando Quiz...</h1>
+                <p id="quizDesc" class="text-zinc-400 font-medium">Iniciando protocolo de avaliação da Forja...</p>
+            </div>
+
+            <div id="questionsContainer" class="space-y-8">
+                <!-- Dynamically Injected Questions -->
+                <div
+                    class="p-8 text-center text-zinc-600 font-black tracking-widest uppercase animate-pulse border border-dashed border-zinc-800 rounded-3xl">
+                    Carregando Banco de Dados...</div>
+            </div>
+
+            <div class="mt-12 pt-12 border-t border-zinc-900">
+                <button id="submitBtn" onclick="submitQuiz()"
+                    class="w-full bg-primary text-white h-16 rounded-2xl text-lg font-black uppercase tracking-widest shadow-[0_15px_30px_rgba(19,127,236,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all relative overflow-hidden group">
+                    <span class="relative z-10 flex items-center justify-center gap-3">
+                        FINALIZAR MISSÃO <span class="material-symbols-outlined text-lg">rocket_launch</span>
+                    </span>
+                    <div
+                        class="absolute inset-x-0 bottom-0 h-1 bg-white/30 group-hover:h-full transition-all duration-300 z-0 opacity-20">
+                    </div>
+                </button>
+            </div>
+
+            <div id="resultPanel" class="hidden mt-10 p-10 rounded-[2rem] text-center border">
+                <!-- Injected Results -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js?v=999v10"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const quizId = urlParams.get('id');
+        let selectedAnswers = [];
+
+        async function loadQuiz() {
+            if (!quizId) {
+                document.getElementById('questionsContainer').innerHTML = "<div class='text-center text-red-500 font-black uppercase tracking-widest'>ERRO: Quiz Inválido</div>";
+                return;
+            }
+            try {
+                // Ensure auth visually
+                const user = await api.getMe();
+                if (!user) {
+                    window.location.href = 'index.html';
+                }
+
+                const quiz = await api.getQuiz(quizId);
+                document.getElementById('quizTitle').textContent = quiz.title;
+                document.getElementById('quizDesc').textContent = quiz.description;
+
+                const container = document.getElementById('questionsContainer');
+                container.innerHTML = '';
+
+                quiz.questions.forEach((q, qIndex) => {
+                    // Try parsing
+                    let options = [];
+                    try {
+                        options = JSON.parse(q.options);
+                    } catch (e) {
+                        // Default array if parse fails due to bad seeding
+                        options = ["A", "B", "C", "D"];
+                    }
+                    selectedAnswers[qIndex] = -1;
+
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'bg-[#050505] border border-zinc-900 p-8 rounded-[2rem]';
+
+                    let optsHTML = options.map((opt, oIndex) => `
+                        <button class="option-btn text-left p-6 w-full rounded-2xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 hover:border-primary/50 text-zinc-300 font-medium transition-all group flex items-start gap-4" onclick="selectOption(${qIndex}, ${oIndex}, this)">
+                            <div class="w-6 h-6 rounded-full border border-zinc-700 flex items-center justify-center shrink-0 group-[.selected]:border-primary group-[.selected]:bg-primary mt-0.5 transition-colors">
+                                <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 group-[.selected]:opacity-100 transition-opacity"></div>
+                            </div>
+                            <span class="group-[.selected]:text-white">${opt}</span>
+                        </button>
+                    `).join('');
+
+                    qDiv.innerHTML = `
+                        <h4 class="text-xl font-bold text-white mb-6 leading-relaxed text-zinc-200"><span class="text-primary font-black italic tracking-tighter mr-2">${qIndex + 1}.</span> ${q.text}</h4>
+                        <div class="flex flex-col gap-3" id="options-${qIndex}">
+                            ${optsHTML}
+                        </div>
+                    `;
+                    container.appendChild(qDiv);
+                });
+            } catch (error) {
+                console.error(error);
+                document.getElementById('questionsContainer').innerHTML = "<div class='text-center text-red-500 font-black uppercase tracking-widest'>Falha ao conectar com a matriz.</div>";
+            }
+        }
+
+        function selectOption(qIndex, oIndex, btnEl) {
+            selectedAnswers[qIndex] = oIndex;
+            const container = document.getElementById(`options-${qIndex}`);
+            const buttons = container.querySelectorAll('.option-btn');
+
+            buttons.forEach((btn, idx) => {
+                if (idx === oIndex) {
+                    btn.classList.add('selected', 'border-primary', 'bg-primary/10');
+                    btn.classList.remove('border-zinc-800', 'bg-zinc-900/50');
+                } else {
+                    btn.classList.remove('selected', 'border-primary', 'bg-primary/10');
+                    btn.classList.add('border-zinc-800', 'bg-zinc-900/50');
+                }
+            });
+        }
+
+        async function submitQuiz() {
+            if (selectedAnswers.includes(-1)) {
+                alert("Mestre, você deve completar todas as respostas antes de enviar.");
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const resultPanel = document.getElementById('resultPanel');
+            btn.disabled = true;
+            btn.innerHTML = "VERIFICANDO RESULTADOS... <span class='material-symbols-outlined text-lg animate-spin'>sync</span>";
+
+            try {
+                const res = await api.submitQuiz(quizId, selectedAnswers);
+
+                resultPanel.classList.remove('hidden');
+
+                if (res.is_correct) {
+                    resultPanel.className = 'mt-10 p-10 rounded-[2rem] text-center border border-emerald-500/30 bg-emerald-500/10 block animate-in fade-in slide-in-from-bottom-4 duration-500';
+                    resultPanel.innerHTML = `
+                        <span class="material-symbols-outlined text-6xl text-emerald-500 mb-4 block">workspace_premium</span>
+                        <h3 class="text-3xl font-black text-white italic tracking-tighter uppercase mb-4">🏆 EXCELENTE!</h3>
+                        <p class="text-emerald-400 font-medium text-lg leading-relaxed mb-8">${res.message}</p>
+                        <button class="bg-emerald-500 text-white px-8 py-4 rounded-xl font-black tracking-widest uppercase text-xs hover:bg-emerald-400 transition-colors" onclick="window.location.href='dashboard.html'">
+                            Retornar ao Dashboard
+                        </button>
+                    `;
+                    btn.style.display = 'none';
+                } else {
+                    resultPanel.className = 'mt-10 p-10 rounded-[2rem] text-center border border-red-500/30 bg-red-500/10 block animate-in fade-in slide-in-from-bottom-4 duration-500';
+                    resultPanel.innerHTML = `
+                        <span class="material-symbols-outlined text-5xl text-red-500 mb-4 block">error</span>
+                        <h3 class="text-2xl font-black text-white italic tracking-tighter uppercase mb-2">🤔 QUASE LÁ!</h3>
+                        <p class="text-red-400 font-medium">${res.message || 'Existem falhas no seu código lógico. Tente novamente.'}</p>
+                    `;
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = "TENTAR NOVAMENTE <span class='material-symbols-outlined text-lg'>refresh</span>";
+                    }, 2000);
+                }
+            } catch (error) {
+                alert("Erro ao enviar quiz: " + error.message);
+                btn.disabled = false;
+                btn.innerHTML = "FINALIZAR MISSÃO <span class='material-symbols-outlined text-lg'>rocket_launch</span>";
+            }
+        }
+
+        // Init
+        loadQuiz();
+    </script>
+</body>
+
+</html>

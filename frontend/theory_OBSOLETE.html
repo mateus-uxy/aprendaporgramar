@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bíblia do Python - CodeForge</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "accent": "#ff6b00",
+                        "background": "#050505",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-foreground font-inter selection:bg-primary/30 min-h-screen flex flex-col overflow-y-auto custom-scrollbar">
+
+    <!-- Top Navigation Bar -->
+    <header
+        class="h-20 border-b border-zinc-900 flex items-center justify-between px-10 bg-[#020202] z-50 sticky top-0">
+        <div class="flex items-center gap-3 font-black text-xl tracking-tighter cursor-pointer"
+            onclick="window.location.href='dashboard.html'">
+            <div class="bg-primary/20 p-2 rounded-xl border border-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-lg">arrow_back</span>
+            </div>
+            Voltar para a Base
+        </div>
+
+        <nav class="flex items-center gap-6">
+            <span
+                class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/20 shrink-0">
+                <span class="material-symbols-outlined text-sm">my_library_books</span> Material Didático
+            </span>
+        </nav>
+    </header>
+
+    <main class="flex-1 max-w-4xl mx-auto w-full px-8 py-20 flex flex-col">
+
+        <!-- Header Titles -->
+        <div class="text-center space-y-6 mb-16 relative">
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none">
+            </div>
+
+            <h1
+                class="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase italic leading-[1.1] relative z-10">
+                A Bíblia <span class="text-primary not-italic">Definitiva</span> do Python
+            </h1>
+            <p class="text-zinc-400 text-lg leading-relaxed relative z-10 font-medium max-w-2xl mx-auto">
+                Muitos ensinam programação de forma chata, usando regras matemáticas invisíveis. Aqui, nós vamos hackear
+                o seu cérebro usando coisas que você vê <strong class="text-white">todo dia na internet</strong>.
+            </p>
+        </div>
+
+        <div class="space-y-12 w-full relative z-10">
+
+            <!-- Section 1 -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-zinc-900 pb-4">
+                    <span class="text-3xl">🧱</span> 1. O que são Variáveis? (As Caixas Mágicas)
+                </h2>
+                <div
+                    class="p-8 bg-primary/5 border border-primary/20 rounded-3xl hover:-translate-y-1 transition-transform">
+                    <p class="text-zinc-400 leading-relaxed mb-6 font-medium text-lg">
+                        Imagine que o computador é um galpão vazio. Se você jogar um arquivo lá dentro sem rotular, ele
+                        se perde. <strong class="text-white">Variáveis</strong> são caixas de papelão onde rasuramos uma
+                        Etiqueta (Nome) e guardamos o negócio (Valor) dentro.
+                    </p>
+                    <div class="bg-black/50 p-4 rounded-xl border border-zinc-800 font-mono text-sm mb-6">
+                        <span class="text-primary">jogador</span> <span class="text-white">=</span> <span
+                            class="text-emerald-400">"Gabriel"</span><br>
+                        <span class="text-primary">vidas</span> <span class="text-white">=</span> <span
+                            class="text-accent">3</span>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                        <span class="material-symbols-outlined text-primary mt-0.5">public</span>
+                        <p class="text-sm text-zinc-300 font-medium">
+                            <strong class="text-white">No Mundo Real:</strong> O nome do seu contato no WhatsApp. A
+                            etiqueta da caixa é "Mãe". O número do celular salvo lá dentro é o Valor. Se o telefone dela
+                            mudar amanhã, você não joga a mãe fora, você só abre a aba de Variáveis e troca o número
+                            novo.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-zinc-900 pb-4">
+                    <span class="text-3xl">🗣️</span> 2. Prints e Inputs (A Boca e os Ouvidos)
+                </h2>
+                <div
+                    class="p-8 bg-primary/5 border border-primary/20 rounded-3xl hover:-translate-y-1 transition-transform">
+                    <p class="text-zinc-400 leading-relaxed mb-6 font-medium text-lg">
+                        O computador é cego, surdo e mudo até você dar a ele a capacidade de falar.
+                    </p>
+
+                    <div class="mb-6">
+                        <h4 class="font-bold text-white text-xl mb-2 flex items-center gap-2"><code
+                                class="bg-primary/20 text-primary px-2 py-0.5 rounded text-sm font-mono border border-primary/30">print()</code>
+                            (A Boca)</h4>
+                        <p class="text-zinc-400 text-sm mb-4">Usa isso para cuspir informações na tela visíveis pro
+                            cliente final.</p>
+                        <div class="flex gap-4 items-start p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                            <span class="material-symbols-outlined text-primary mt-0.5">public</span>
+                            <p class="text-sm text-zinc-300 font-medium"><strong class="text-white">No Mundo
+                                    Real:</strong> Sabe quando você entra na Netflix e aparece "Quem está assistindo?".
+                                Um desenvolvedor mandou o servidor deles dar um print() exato dessa frase na sua tela.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white text-xl mb-2 flex items-center gap-2"><code
+                                class="bg-primary/20 text-primary px-2 py-0.5 rounded text-sm font-mono border border-primary/30">input()</code>
+                            (O Ouvido)</h4>
+                        <p class="text-zinc-400 text-sm mb-4">Faz o programa travar no meio da execução, aguardando você
+                            digitar algo e dar Enter no terminal.</p>
+                        <div class="flex gap-4 items-start p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                            <span class="material-symbols-outlined text-primary mt-0.5">public</span>
+                            <p class="text-sm text-zinc-300 font-medium"><strong class="text-white">No Mundo
+                                    Real:</strong> A barra central em branco escrito "Qual é o seu Email da Amazon"
+                                impedindo você de seguir para a compra.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-zinc-900 pb-4">
+                    <span class="text-3xl">🤖</span> 3. IF / ELSE (O Segurança da Balada)
+                </h2>
+                <div
+                    class="p-8 bg-primary/5 border border-primary/20 rounded-3xl hover:-translate-y-1 transition-transform">
+                    <p class="text-zinc-400 leading-relaxed mb-6 font-medium text-lg">
+                        O código cru escorre linha abaixo da outra e ignora pedidos de misericórdia. O <code>If</code>
+                        (SE) ensina o código a <strong class="text-white">Tomar Decisões Inteligentes</strong> baseadas
+                        na cena atual.
+                    </p>
+                    <div
+                        class="bg-black/50 p-4 rounded-xl border border-zinc-800 font-mono text-sm mb-6 whitespace-pre">
+                        <span class="text-primary font-bold">if</span> idade >= <span class="text-accent">18</span>:
+                        <span class="text-blue-400">print</span>(<span class="text-emerald-400">"Pode Entrar"</span>)
+                        <span class="text-primary font-bold">else</span>:
+                        <span class="text-blue-400">print</span>(<span class="text-emerald-400">"Acione os
+                            seguranças"</span>)
+                    </div>
+                    <div class="flex gap-4 items-start p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                        <span class="material-symbols-outlined text-primary mt-0.5">public</span>
+                        <p class="text-sm text-zinc-300 font-medium">
+                            <strong class="text-white">No Mundo Real:</strong> O leitor magnético do seu Vale
+                            Alimentação. <strong class="text-accent mb-1 inline-block">SE (if)</strong> tiver saldo na
+                            nuvem, ele acende verde. <strong class="text-red-400">SENÃO (else)</strong>, ele te vira de
+                            ponta cabeça e apita vermelho bloqueando as catracas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="space-y-6">
+                <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-zinc-900 pb-4">
+                    <span class="text-3xl">🎒</span> 4. Listas [ ] (Sua Mochila Mágica)
+                </h2>
+                <div
+                    class="p-8 bg-primary/5 border border-primary/20 rounded-3xl hover:-translate-y-1 transition-transform">
+                    <p class="text-zinc-400 leading-relaxed mb-6 font-medium text-lg">
+                        Em vez de criar mil Caixas em formato engessado: <code>f1 = "Maçã"</code>,
+                        <code>f2 = "Uva"</code>, você compra uma Bolsa de Lona preta gigante <code>[ ]</code> feita pra
+                        juntar coisas orgânicas e variáveis de uma vez.
+                    </p>
+                    <div class="bg-black/50 p-4 rounded-xl border border-zinc-800 font-mono text-sm mb-6">
+                        <span class="text-primary">mochila</span> = [<span class="text-emerald-400">"Garrafa"</span>,
+                        <span class="text-emerald-400">"Remédio"</span>, <span class="text-emerald-400">"Mapas"</span>]
+                    </div>
+                    <div class="bg-accent/10 p-6 rounded-2xl border border-accent/20 mb-6">
+                        <strong class="text-accent flex items-center gap-2 mb-2"><span
+                                class="material-symbols-outlined text-sm">warning</span> O GRANDE SEGREDO:</strong>
+                        <p class="text-sm text-zinc-300">Na programação, nós contamos indexando pelo limite inferior,
+                            que é sempre e UNICAMENTE a partir do ZERO! Então a Garrafa está na Posição Absoluta zero
+                            (0). O Remédio na Posição 1...</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="mt-20 pt-10 border-t border-zinc-900 text-center flex flex-col items-center">
+                <p class="text-xl text-white font-black italic tracking-tighter mb-8 max-w-lg">
+                    Agora que você estalou os dedos e desvendou a mágica por trás do que os Hackers usam, você não passa
+                    de uma <span class="text-primary not-italic">impressora de códigos!</span> ✨
+                </p>
+                <button onclick="window.location.href='dashboard.html'"
+                    class="bg-primary text-white h-16 rounded-[2rem] px-12 text-sm font-black uppercase tracking-widest shadow-[0_15px_30px_rgba(19,127,236,0.3)] hover:scale-105 transition-all">
+                    Treinar no Painel Controlado
+                </button>
+            </div>
+
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Jornada - CodeForge Academy</title>
+
+    <!-- Tailwind via CDN with matching config -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "accent": "#f97316",
+                        "background": "#0c0c0e",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Montserrat", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        .fire-glow {
+            text-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-foreground font-inter selection:bg-primary/30 h-screen overflow-hidden flex">
+
+    <!-- Sidebar Modular (Matches page.tsx from Aprenda Java) -->
+    <aside class="w-80 border-r border-zinc-900 p-10 flex flex-col gap-12 bg-[#020202]">
+        <div class="flex items-center gap-3 font-black text-2xl tracking-tighter cursor-pointer group"
+            onclick="window.location.href='index.html'">
+            <div
+                class="bg-primary/20 p-2.5 rounded-xl border border-primary/10 flex items-center justify-center glow-blue">
+                <span class="material-symbols-outlined text-accent text-glow-orange">local_fire_department</span>
+            </div>
+            CodeForge <span class="text-primary not-italic ml-1">Academy</span>
+        </div>
+
+        <nav class="flex-1 space-y-4">
+            <a href="dashboard.html"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-primary/10 bg-primary/10 text-primary shadow-[0_10px_30px_rgba(19,127,236,0.1)] group">
+                <span class="material-symbols-outlined w-6 h-6 text-primary">space_dashboard</span>
+                Visão Geral
+            </a>
+            <a href="#trilhas-sessao"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">menu_book</span>
+                Minhas Trilhas
+            </a>
+            <a href="certificados.html"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">workspace_premium</span>
+                Certificados
+            </a>
+            <a href="admin.html"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">admin_panel_settings</span>
+                Painel Admin
+            </a>
+            <a onclick="openRanking()"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">leaderboard</span>
+                Ranking Global
+            </a>
+            <a href="settings.html"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">settings</span>
+                Minha Conta
+            </a>
+            <a href="checkout.html"
+                class="flex items-center gap-5 p-5 rounded-2xl transition-all cursor-pointer font-black text-sm tracking-tight border border-transparent text-zinc-600 hover:text-white hover:bg-zinc-900/50 group">
+                <span
+                    class="material-symbols-outlined w-6 h-6 text-zinc-600 group-hover:text-white transition-colors">offline_bolt</span>
+                Patente PRO
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-10 border-t border-zinc-900">
+            <div class="flex items-center gap-4 group cursor-pointer p-2 rounded-2xl hover:bg-zinc-900 transition-all"
+                onclick="api.logout()">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-zinc-800 flex items-center justify-center border border-zinc-700 group-hover:border-red-500/50 transition-all overflow-hidden group-hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]">
+                    <span
+                        class="material-symbols-outlined text-zinc-400 group-hover:text-red-500 transition-colors">logout</span>
+                </div>
+                <div class="flex-1 overflow-hidden">
+                    <p class="font-black text-sm text-white truncate" id="userEmailSide">Carregando...</p>
+                    <p class="text-[10px] text-zinc-600 font-black uppercase tracking-[0.2em] mt-1">Sair da Forja</p>
+                </div>
+            </div>
+            <button
+                class="w-full flex items-center justify-start gap-4 text-sm font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors py-4 px-2"
+                onclick="api.logout()">
+                <span class="material-symbols-outlined text-xl">logout</span> Sair da Forja
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 md:p-16 overflow-y-auto custom-scrollbar bg-[#050505]">
+
+        <!-- Header Dashboard -->
+        <header class="flex flex-col xl:flex-row justify-between items-start xl:items-end mb-20 gap-8">
+            <div class="space-y-2">
+                <h1 class="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase italic">
+                    Fala, <span class="text-primary not-italic" id="userFirstName">Dev</span>! 👋
+                </h1>
+                <p class="text-zinc-500 font-medium text-lg md:text-xl">
+                    Sua chama está acesa há <span class="text-white font-black"><span id="userStreak">0</span>
+                        dias</span> seguidos.
+                </p>
+            </div>
+
+            <div class="flex gap-6 flex-wrap">
+                <div
+                    class="flex items-center gap-3 text-accent fire-glow border border-accent/20 py-4 h-16 px-6 md:px-8 rounded-2xl bg-accent/5">
+                    <span class="material-symbols-outlined fill-current">local_fire_department</span>
+                    <span class="font-bold text-xl" id="userStreakBadge">0</span>
+                    <span class="text-[10px] text-zinc-500 uppercase ml-1 tracking-widest font-black">Dias</span>
+                </div>
+                <div
+                    class="flex items-center gap-3 text-primary border border-primary/20 py-4 h-16 px-6 md:px-8 rounded-2xl bg-primary/5">
+                    <span class="material-symbols-outlined text-primary">emoji_events</span>
+                    <span class="font-bold text-xl text-primary" id="userXp">0</span>
+                    <span class="text-[10px] text-zinc-500 uppercase ml-1 tracking-widest font-black">XP</span>
+                </div>
+                <div
+                    class="flex items-center gap-2 text-zinc-300 border border-zinc-800 py-4 h-16 px-6 md:px-8 rounded-2xl bg-zinc-900/50">
+                    <span class="material-symbols-outlined text-zinc-400">workspace_premium</span>
+                    <span class="font-bold text-sm tracking-widest uppercase" id="userTierBadge">FREE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Upsell Banner (Only for FREE users, hidden via JS if PRO) -->
+        <div id="upsellBanner"
+            class="hidden mb-20 bg-gradient-to-r from-primary/20 via-primary/5 to-transparent border border-primary/20 p-8 md:p-12 rounded-[3rem] flex flex-col md:flex-row items-center gap-8 md:gap-12 relative overflow-hidden group hover:border-primary/40 transition-all">
+            <div
+                class="absolute top-0 right-0 w-80 h-80 bg-primary/10 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none group-hover:bg-primary/20 transition-all">
+            </div>
+
+            <div
+                class="bg-primary/20 p-6 md:p-8 rounded-[2rem] border border-primary/20 shadow-[0_0_40px_rgba(19,127,236,0.2)] shrink-0">
+                <span class="material-symbols-outlined text-primary text-5xl">offline_bolt</span>
+            </div>
+
+            <div class="flex-1 space-y-4 text-center md:text-left z-10">
+                <div
+                    class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/20">
+                    <span class="material-symbols-outlined text-sm">auto_awesome</span> Evolução Mestra
+                </div>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tighter text-white uppercase italic">Desbloqueie o
+                    Poder <span class="text-primary not-italic">Máximo</span></h2>
+                <p class="text-zinc-500 font-medium text-base md:text-lg max-w-xl">Módulos PRO, Mentor AI Ilimitado e
+                    Certificados Físicos. Sua jornada completa começa aqui.</p>
+            </div>
+
+            <button id="upgradeBtn" onclick="window.location.href='checkout.html'"
+                class="z-10 bg-primary text-white h-16 md:h-20 px-8 md:px-12 rounded-2xl font-black uppercase tracking-widest text-xs md:text-sm shadow-[0_15px_30px_rgba(19,127,236,0.2)] animate-pulse hover:animate-none md:shrink-0">
+                VER TODOS OS PLANOS
+            </button>
+        </div>
+
+        <!-- Trilhas Section -->
+        <section id="trilhas-sessao" class="space-y-12">
+            <div class="flex items-center justify-between border-b border-zinc-900 pb-6">
+                <h2 class="text-2xl md:text-3xl font-black tracking-tighter text-white uppercase italic">Continuar sua
+                    <span class="text-primary not-italic">Jornada</span>
+                </h2>
+            </div>
+
+            <div id="modulesList" class="grid grid-cols-1 gap-8">
+                <!-- Módulos serão injetados via dashboard.js -->
+                <div
+                    class="p-20 border border-dashed border-zinc-900 rounded-[3rem] text-center text-zinc-700 font-black uppercase tracking-widest animate-pulse">
+                    Iniciando a Forja...
+                </div>
+            </div>
+
+            <!-- A placeholder for styling the community link without sidebar -->
+            <div class="mt-16 text-center">
+                <a href="https://discord.gg/nKG2dMw4YG" target="_blank"
+                    class="inline-flex items-center gap-3 px-8 py-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 hover:text-indigo-300 transition-all font-bold text-sm tracking-widest uppercase">
+                    <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="currentColor"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.2,46,96.12,53,91.08,65.69,84.69,65.69Z" />
+                    </svg>
+                    Acessar Discord da Comunidade
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ranking Modal -->
+    <div id="rankingModal"
+        class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div
+            class="bg-zinc-900 border border-zinc-800 w-full max-w-2xl rounded-[2.5rem] overflow-hidden flex flex-col shadow-2xl">
+            <div class="p-8 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center border border-amber-500/20">
+                        <span class="material-symbols-outlined text-amber-500">emoji_events</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white uppercase italic tracking-tighter">Olimpo dos <span
+                                class="text-amber-500">Devs</span></h2>
+                        <p class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Os 10 maiores
+                            produtores de código</p>
+                    </div>
+                </div>
+                <button onclick="closeRanking()" class="text-zinc-500 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-4 md:p-8 max-h-[60vh]">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left text-[10px] font-black text-zinc-600 uppercase tracking-widest">
+                            <th class="pb-6 pl-4">Posição</th>
+                            <th class="pb-6">Guerreiro</th>
+                            <th class="pb-6 text-right pr-4">Poder (XP)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingList">
+                        <!-- Ranking items injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-8 bg-black/20 border-t border-zinc-800 text-center">
+                <p class="text-xs text-zinc-500 font-medium">Continue forjando para subir ao topo!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js?v=999v11"></script>
+    <script src="js/dashboard.js?v=999v13"></script>
+</body>
+
+</html>

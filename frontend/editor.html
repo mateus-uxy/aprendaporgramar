@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forja PRO - CodeForge Academy</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- CodeMirror for Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/darcula.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/lua/lua.min.js"></script>
+
+    <!-- Markdown Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "accent": "#f97316",
+                        "background": "#0c0c0e",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Montserrat", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Markdown styles */
+        .prose h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .prose h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .prose p {
+            margin-bottom: 1.5rem;
+            color: #a1a1aa;
+            line-height: 1.7;
+        }
+
+        .prose pre {
+            background: #0a0a0a;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #27272a;
+            margin-bottom: 2rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.8rem;
+        }
+
+        .prose code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: #137fec;
+            background: rgba(19, 127, 236, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.4rem;
+        }
+
+        .prose ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .prose li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .prose li::before {
+            content: "•";
+            color: #137fec;
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+        }
+
+        .prose blockquote {
+            border: 1px solid rgba(19, 127, 236, 0.2);
+            background: rgba(19, 127, 236, 0.05);
+            padding: 2rem;
+            border-radius: 2.5rem;
+            margin: 3rem 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .prose blockquote:hover {
+            transform: translateY(-5px);
+            background: rgba(19, 127, 236, 0.08);
+        }
+
+        .prose blockquote::before {
+            content: "local_fire_department";
+            font-family: 'Material Symbols Outlined';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: #137fec;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 15px rgba(19, 127, 236, 0.4);
+        }
+
+        /* Callout Types (simulated via blockquote + bold) */
+        .prose blockquote strong {
+            display: block;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: #137fec;
+        }
+
+        /* Sidebar Toggle classes */
+        #curriculumSidebar.collapsed {
+            width: 0;
+            padding: 0;
+            border: none;
+            opacity: 0;
+        }
+
+        .transition-all-custom {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* CodeMirror Override */
+        .CodeMirror {
+            height: 100%;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            background: #050505 !important;
+        }
+
+        .CodeMirror-gutters {
+            background: #0a0a0a !important;
+            border-right: 1px solid #27272a !important;
+        }
+
+        /* AI Mentor Enhanced Animations */
+        @keyframes mentorPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 99, 235, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+            }
+        }
+
+        @keyframes mentorFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes statusPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .mentor-btn-glow-orange {
+            animation: mentorPulseOrange 2s infinite;
+        }
+
+        @keyframes mentorPulseOrange {
+            0% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(249, 115, 22, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+            }
+        }
+
+        .mentor-float {
+            animation: mentorFloat 3s ease-in-out infinite;
+        }
+
+        .status-dot-pulse::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            animation: statusPulse 1.5s ease-out infinite;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen bg-background text-foreground font-inter selection:bg-primary/30 overflow-hidden">
+
+    <!-- Header Gamificado Premium -->
+    <header
+        class="h-24 border-b border-zinc-900 flex items-center justify-between px-6 md:px-10 bg-[#020202] z-50 shrink-0">
+        <div class="flex items-center gap-3 md:gap-5">
+            <div class="bg-primary/20 p-2 md:p-3 rounded-2xl border border-primary/10 cursor-pointer hover:bg-primary/30 transition-all font-black flex items-center justify-center"
+                onclick="window.location.href='dashboard.html'">
+                <span class="material-symbols-outlined text-primary">space_dashboard</span>
+            </div>
+
+            <div class="hidden md:block">
+                <span class="font-black text-xl md:text-2xl tracking-tighter text-white uppercase italic">Forja <span
+                        class="text-primary not-italic">PRO</span></span>
+                <div
+                    class="flex items-center gap-3 text-[10px] font-black text-zinc-600 uppercase tracking-widest mt-1">
+                    <span class="text-zinc-400 border-r border-zinc-800 pr-3" id="lessonCourse">Carregando...</span>
+                    <span id="lessonTitleTop">Aguarde...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-6">
+            <button
+                class="h-14 px-4 md:px-6 rounded-2xl gap-3 font-black text-[10px] tracking-widest border border-primary/30 text-primary hover:bg-primary/10 hover:border-primary/50 transition-all bg-primary/5 flex items-center"
+                onclick="window.location.href='checkout.html'">
+                <span class="material-symbols-outlined text-sm">offline_bolt</span> <span
+                    class="hidden md:inline">PLANOS</span>
+            </button>
+
+            <div class="flex items-center gap-4 border-l border-zinc-900 pl-4 md:pl-6">
+                <div class="hidden md:flex flex-col items-end mr-4">
+                    <span class="text-[9px] font-black text-zinc-600 uppercase tracking-widest">Seu Progresso</span>
+                    <span class="text-sm font-black text-white" id="userXpTop">0 XP</span>
+                </div>
+                <button id="btnComplete"
+                    class="bg-primary text-white h-14 px-4 md:px-8 rounded-2xl font-black text-[10px] tracking-widest uppercase flex items-center gap-2 hover:bg-primary/80 transition-all shadow-[0_10px_20px_rgba(19,127,236,0.2)]">
+                    Próxima Aula <span class="material-symbols-outlined text-sm hidden md:inline">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Interface Split Logic -->
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden relative">
+
+        <!-- Left Sidebar: Curriculum List (Hidden on Mobile by default) -->
+        <div id="curriculumSidebar"
+            class="hidden md:flex w-80 bg-[#0a0a0a] border-r border-zinc-900 flex-col overflow-hidden h-full z-40 shrink-0 transition-all-custom">
+            <div class="p-8 border-b border-zinc-900 bg-[#020202] flex items-center justify-between">
+                <span class="font-black text-[10px] uppercase tracking-[0.2em] text-primary">Missões Diárias</span>
+                <button onclick="toggleSidebar()" class="text-zinc-600 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm">keyboard_double_arrow_left</span>
+                </button>
+            </div>
+            <div id="curriculumList" class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-3">
+                <!-- Lessons dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Hidden Toggle Button when closed -->
+        <button id="sidebarExpandBtn" onclick="toggleSidebar()"
+            class="hidden fixed left-4 top-32 z-[45] w-10 h-10 bg-[#0a0a0a] border border-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 hover:text-primary hover:border-primary/30 transition-all">
+            <span class="material-symbols-outlined text-sm">menu_open</span>
+        </button>
+
+        <!-- Middle: Theory and Objectives -->
+        <div class="flex-1 overflow-y-auto p-8 md:p-16 bg-[#050505] border-r border-zinc-900 custom-scrollbar">
+            <div class="max-w-2xl mx-auto space-y-12">
+                <div class="space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-primary/20">
+                        <span class="material-symbols-outlined text-sm">auto_awesome</span> Missão Didática
+                    </div>
+                    <h1 id="lessonTitle"
+                        class="text-3xl md:text-5xl font-black text-white tracking-tighter leading-[1.1] uppercase italic">
+                        Carregando...</h1>
+                </div>
+
+                <div id="lessonContent" class="prose prose-invert prose-zinc max-w-none">
+                    <div
+                        class="h-32 flex items-center justify-center animate-pulse text-zinc-600 font-bold uppercase tracking-widest">
+                        DECIFRANDO CONTEÚDO...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Code Editor and Terminal -->
+        <div class="w-full md:w-[45%] flex flex-col bg-[#020202] shrink-0 h-[50vh] md:h-auto">
+            <div class="flex-1 relative flex flex-col min-h-0 border-t md:border-t-0 border-zinc-900">
+                <div
+                    class="h-14 flex items-center justify-between px-6 md:px-8 bg-[#0a0a0a] border-b border-zinc-900 shrink-0">
+                    <div class="flex items-center gap-4">
+                        <div class="flex gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-amber-500/20 border border-amber-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/20 border border-emerald-500/50"></div>
+                        </div>
+                        <span
+                            class="text-[10px] font-black text-zinc-600 uppercase tracking-widest ml-4 italic flex items-center gap-2">
+                            <span class="material-symbols-outlined text-xs">edit_note</span>
+                            ÁREA DE FORJA (main.py)
+                        </span>
+                    </div>
+                    <span
+                        class="bg-accent/10 text-accent border border-accent/20 font-black text-[9px] px-2 py-0.5 rounded">MARTELO
+                        DO MESTRE</span>
+                </div>
+
+                <div class="flex-1 relative min-h-0 bg-[#050505]">
+                    <textarea id="codeEditor"></textarea>
+                </div>
+            </div>
+
+            <!-- Integrated Execution Terminal -->
+            <div class="h-64 bg-black border-t border-zinc-900 flex flex-col shrink-0">
+                <div class="h-14 flex items-center justify-between px-6 md:px-8 bg-[#020202] shrink-0">
+                    <div class="flex items-center gap-4 text-primary font-black text-[10px] uppercase tracking-widest">
+                        TERMINAL FORJA
+                    </div>
+                    <button id="runBtn"
+                        class="bg-accent text-white hover:bg-accent/80 h-10 rounded-xl px-4 md:px-8 font-black text-[10px] tracking-widest uppercase transition-colors shadow-[0_5px_15px_rgba(255,107,0,0.2)]">
+                        EXECUTAR CÓDIGO
+                    </button>
+                </div>
+                <div
+                    class="flex-1 p-6 md:p-8 overflow-y-auto font-mono text-xs md:text-sm leading-relaxed custom-scrollbar bg-black/50 text-emerald-500">
+                    <pre id="outputConsole" class="whitespace-pre-wrap">$ aguardando execução...</pre>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Paywall Overlay -->
+    <div id="paywall"
+        class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 transition-opacity duration-500">
+        <div
+            class="max-w-3xl w-full bg-[#0a0a0a] border border-primary/20 p-10 md:p-20 rounded-[3rem] md:rounded-[4rem] text-center space-y-10 shadow-[0_0_100px_rgba(19,127,236,0.15)] relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -mr-32 -mt-32"></div>
+
+            <div class="space-y-6 relative z-10">
+                <div
+                    class="w-20 h-20 md:w-24 md:h-24 bg-primary/10 rounded-3xl flex items-center justify-center border border-primary/20 mx-auto shadow-inner">
+                    <span class="material-symbols-outlined text-4xl md:text-5xl text-primary">lock</span>
+                </div>
+                <div class="space-y-2">
+                    <h2
+                        class="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase italic leading-tight">
+                        Conteúdo <span class="text-primary not-italic">Exclusivo PRO</span></h2>
+                    <p class="text-zinc-500 font-medium text-base md:text-lg">Você chegou ao limite da forja gratuita.
+                        Para continuar evoluindo e dominar o Python, torne-se um mestre.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left relative z-10">
+                <div class="flex gap-4 items-center p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                    <span class="material-symbols-outlined text-primary">check_circle</span>
+                    <span class="text-xs font-bold text-zinc-300">Acesso a todas as Trilhas</span>
+                </div>
+                <div class="flex gap-4 items-center p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                    <span class="material-symbols-outlined text-primary">check_circle</span>
+                    <span class="text-xs font-bold text-zinc-300">Mentor AI Ilimitado</span>
+                </div>
+                <div class="flex gap-4 items-center p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                    <span class="material-symbols-outlined text-primary">check_circle</span>
+                    <span class="text-xs font-bold text-zinc-300">Editor Real com Desafios</span>
+                </div>
+                <div class="flex gap-4 items-center p-4 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                    <span class="material-symbols-outlined text-primary">check_circle</span>
+                    <span class="text-xs font-bold text-zinc-300">Certificado de Mestre</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4 relative z-10">
+                <button onclick="window.location.href='checkout.html'"
+                    class="bg-primary text-white h-20 md:h-24 rounded-[2rem] md:rounded-[2.5rem] text-lg md:text-xl font-black uppercase tracking-widest shadow-[0_20px_40px_rgba(19,127,236,0.3)] animate-pulse hover:animate-none transition-all">
+                    VER PLANOS PRO E PREMIUM
+                </button>
+                <button onclick="window.location.href='dashboard.html'"
+                    class="text-zinc-600 font-bold hover:text-white transition-colors bg-transparent border-none">
+                    Voltar para o Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mentor IA Floating Chat -->
+    <div id="mentorChat" class="fixed bottom-8 right-8 z-[60] flex flex-col items-end gap-4">
+        <!-- Chat Window (Hidden by default) -->
+        <div id="mentorWindow"
+            class="hidden w-[350px] h-[500px] bg-[#0a0a0a]/95 backdrop-blur-xl border border-primary/20 rounded-[2rem] shadow-[0_20px_60px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden transition-all duration-300 transform scale-95 opacity-0">
+            <div
+                class="p-6 border-b border-primary/10 bg-gradient-to-r from-accent/20 to-transparent flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center border border-accent/10 relative">
+                        <span
+                            class="material-symbols-outlined text-accent text-2xl animate-pulse">local_fire_department</span>
+                        <div
+                            class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-accent rounded-full border-2 border-[#0a0a0a] status-dot-pulse">
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-black text-white uppercase italic tracking-widest">Coração da Forja</h4>
+                        <span
+                            class="text-[9px] font-bold text-accent uppercase tracking-tighter flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Forja Aquecendo
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleMentor()" class="text-zinc-500 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div id="mentorMessages"
+                class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar text-[11px] font-medium leading-relaxed">
+                <div class="bg-zinc-900/50 p-4 rounded-2xl text-zinc-400 border border-zinc-800">
+                    Saudações, discípulo. O fogo da forja está aceso. O que você deseja moldar hoje ou qual erro está
+                    impedindo o seu avanço?
+                </div>
+            </div>
+
+            <div class="p-4 bg-[#050505] border-t border-primary/10">
+                <div class="relative flex items-center">
+                    <input type="text" id="mentorInput" placeholder="Pergunte algo..."
+                        class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 pr-12 text-[11px] outline-none focus:border-primary transition-colors text-white">
+                    <button onclick="askMentor()"
+                        class="absolute right-2 text-primary hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button onclick="toggleMentor()"
+            class="w-20 h-20 bg-gradient-to-br from-accent to-orange-700 text-white rounded-full shadow-[0_20px_50px_rgba(249,115,22,0.4)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all group overflow-hidden relative mentor-btn-glow-orange mentor-float border border-white/10">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform">
+            </div>
+
+            <!-- Animated Background Glow -->
+            <div class="absolute -inset-4 bg-white/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity">
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center">
+                <span
+                    class="material-symbols-outlined text-4xl group-hover:scale-125 transition-transform duration-500">local_fire_department</span>
+                <span
+                    class="text-[7px] font-black uppercase tracking-tighter mt-1 opacity-60 group-hover:opacity-100 transition-opacity whitespace-nowrap">O
+                    Mestre</span>
+            </div>
+
+            <!-- Status Indicator on the button -->
+            <div class="absolute top-4 right-4 w-3 h-3 bg-white rounded-full border-2 border-accent status-dot-pulse">
+            </div>
+        </button>
+    </div>
+
+    <!-- Scripts Integration -->
+    <script src="js/api.js?v=premium_v2"></script>
+    <script src="js/editor.js?v=premium_v2"></script>
+    <script>
+        // Init CodeMirror global variable for editor.js to access
+        let editorInstance;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            editorInstance = CodeMirror.fromTextArea(document.getElementById("codeEditor"), {
+                mode: "python",
+                theme: "darcula",
+                lineNumbers: true,
+                indentUnit: 4,
+                matchBrackets: true,
+                autoCloseBrackets: true
+            });
+
+            // Make sure the textarea update hook is present for editor.js which reads code.value
+            editorInstance.on('change', () => {
+                editorInstance.save();
+            });
+
+            // Adjust Editor JS mapping (editor.js expects some older IDs, bind them if missing)
+            // Not over-modifying editor.js to avoid breaking logic, just mapping the visual hooks.
+
+            const btnRun = document.getElementById("runBtn");
+            if (btnRun) {
+                // Remove pre-existing listener if any on the button through its original flow
+                // We'll directly bind to the logic loaded from API logic inside runCode() if it's exposed
+                btnRun.addEventListener("click", () => {
+                    const code = editorInstance.getValue();
+                    const out = document.getElementById("outputConsole");
+                    out.innerText = "> Enviando código para a forja...\n";
+
+                    // Call exposed runCode if it was wrapped or do raw call
+                    if (typeof runFrontendCode === "function") {
+                        runFrontendCode(code);
+                    } else if (window.runCode) {
+                        window.runCode(code); // Fallback to older mapping
+                    }
+                });
+            }
+        });
+
+        // Sidebar Logic
+        function toggleSidebar() {
+            const sidebar = document.getElementById('curriculumSidebar');
+            const expandBtn = document.getElementById('sidebarExpandBtn');
+            sidebar.classList.toggle('collapsed');
+
+            if (sidebar.classList.contains('collapsed')) {
+                expandBtn.classList.remove('hidden');
+            } else {
+                expandBtn.classList.add('hidden');
+            }
+        }
+        window.toggleSidebar = toggleSidebar;
+
+        // The actual rendering hook in editor.js calls innerHTML on content
+        // Let's hook into that to run Marked.js to parse the markdown natively if it includes formatting
+        const originalSetContent = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML').set;
+        // Just use marked.parse manually when data arrives in loadLesson
+
+        // Global variable for current lesson context
+        window.currentLessonTitle = "";
+
+        // This function will patch the lesson rendering behavior directly without rewriting editor.js logic
+        // Because editor.js accesses elements by ID
+        window.updateLessonUI = function (lessonData) {
+            window.currentLessonTitle = lessonData.title;
+            document.getElementById('lessonTitle').textContent = lessonData.title;
+            document.getElementById('lessonTitleTop').textContent = lessonData.title;
+            // Parse Markdown content
+            document.getElementById('lessonContent').innerHTML = marked.parse(lessonData.content || "Sem conteúdo.");
+
+            if (lessonData.starter_code) {
+                editorInstance.setValue(lessonData.starter_code);
+            } else {
+                editorInstance.setValue("# Escreva seu código aqui\n");
+            }
+
+            // Opcional: tentar adequar a cor
+            let courseBase = document.getElementById('lessonCourse').textContent || "";
+            if (courseBase.toUpperCase().includes("JAVA") || lessonData.title.toUpperCase().includes("JAVA")) {
+                editorInstance.setOption("mode", "text/x-java");
+            } else if (courseBase.toUpperCase().includes("LUA") || lessonData.title.toUpperCase().includes("LUA")) {
+                editorInstance.setOption("mode", "lua");
+            } else {
+                editorInstance.setOption("mode", "python");
+            }
+
+            // Set curriculum placeholder correctly
+            const curList = document.getElementById('curriculumList');
+            curList.innerHTML = `<div class="p-4 rounded-xl cursor-default transition-all border border-primary/20 bg-primary/10 text-white">
+                <div class="text-[9px] font-black uppercase tracking-tighter text-zinc-400 mb-1 italic">Lição Atual</div>
+                <div class="text-xs font-black truncate">${lessonData.title}</div>
+            </div>`;
+        }
+
+        // Show paywall helper
+        window.showPaywall = function () {
+            document.getElementById('paywall').classList.remove('hidden');
+        }
+
+        // Mentor IA Logic
+        function toggleMentor() {
+            const win = document.getElementById('mentorWindow');
+            if (win.classList.contains('hidden')) {
+                win.classList.remove('hidden');
+                setTimeout(() => {
+                    win.classList.remove('scale-95', 'opacity-0');
+                    win.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                win.classList.remove('scale-100', 'opacity-100');
+                win.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => win.classList.add('hidden'), 300);
+            }
+        }
+
+        async function askMentor() {
+            const input = document.getElementById('mentorInput');
+            const box = document.getElementById('mentorMessages');
+            const question = input.value.trim();
+            if (!question) return;
+
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = "bg-primary/10 p-4 rounded-2xl text-white border border-primary/20 self-end ml-8";
+            userMsg.textContent = question;
+            box.appendChild(userMsg);
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            // Loading state
+            const loadMsg = document.createElement('div');
+            loadMsg.className = "text-zinc-500 italic animate-pulse p-2";
+            loadMsg.textContent = "Mentor está pensando...";
+            box.appendChild(loadMsg);
+
+            try {
+                const code = editorInstance.getValue();
+                const res = await api.askMentor(question, code, window.currentLessonTitle || "");
+                loadMsg.remove();
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = "bg-zinc-900/50 p-4 rounded-2xl text-zinc-300 border border-zinc-800 mr-8";
+                aiMsg.textContent = res.feedback || "Tive um problema para processar sua dúvida.";
+                box.appendChild(aiMsg);
+                box.scrollTop = box.scrollHeight;
+            } catch (err) {
+                loadMsg.textContent = "Erro ao conectar com o mentor.";
+            }
+        }
+
+        // Handle Enter key in mentor input
+        document.getElementById('mentorInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askMentor();
+        });
+    </script>
+</body>
+
+</html>

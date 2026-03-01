@@ -1,0 +1,45 @@
+INFO:     Started server process [11740]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/4/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/3/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/1/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/5/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/2/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /admin/stats HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /admin/users HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/2/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/3/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/5/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/1/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/4/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/5/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/1/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/2/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/3/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/4/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /admin/stats HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /admin/users HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /me HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/2/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/3/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/5/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/1/lessons HTTP/1.1" 200 OK
+INFO:     201.216.102.14:0 - "GET /modules/4/lessons HTTP/1.1" 200 OK

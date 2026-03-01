@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a855f7",
+                        "python-green": "#4ade80",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(168, 85, 247, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30">
+<nav class="fixed top-0 w-full z-50 border-b border-primary/10 bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-lg bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl font-bold">terminal</span>
+</div>
+<h1 class="text-2xl font-black tracking-tighter text-white">PyLearn</h1>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#pricing">Pricing</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#login">Login</a>
+<button class="bg-python-green text-background-dark px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-transform active:scale-95">
+                    Começar Agora
+                </button>
+</div>
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-32">
+<div class="absolute inset-0 hero-gradient -z-10"></div>
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="flex flex-col gap-8">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass w-fit">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-python-green opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-python-green"></span>
+</span>
+<span class="text-xs font-bold text-python-green uppercase tracking-widest">Inscrições Abertas - Turma 2024</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-black leading-[1.1] tracking-tight text-white">
+                        Domine Python do <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-python-green">Zero ao Senior</span>
+</h1>
+<p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+                        A plataforma de ensino interativa que simula o dia a dia de um desenvolvedor. Aprenda com projetos reais, feedback via IA e uma comunidade de elite.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-python-green text-background-dark px-8 py-4 rounded-xl font-black text-lg shadow-[0_0_20px_rgba(74,222,128,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.5)] transition-all">
+                            Começar Agora
+                        </button>
+<button class="glass text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                            Ver Demo
+                        </button>
+</div>
+<div class="flex items-center gap-6 pt-4">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-background-dark" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsoTwo844eaakptw5HDFvw37KZrpEj7VLWIlFl061y1XKR293b-GBw-kDvhbQZPZAP3BHaV0PkyhgvP5AeS3nxx9dR_qhU7sVozSIfmZoihbfTL5PEpdVD3TM2yL5QDjX_sXcbylsKlX4NvMmWJIiBC-d9RHR2guOFXcnRajAB5Pes1RQQEDRZqSf7rny40uXwmmgsRAnuhwy0VRN_BnjjsdCA8sfGmXKTIW0VDZ0kwyUaQ9tntBIqzTKG3Fm6EB9xjGeNuhUTNq4"/>
+<img class="w-10 h-10 rounded-full border-2 border-background-dark" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXRolAFXkHWqyCvR3rJFQE4Q3aIoGzkaQ7VXFRTH-4XMN_SDXmnK3BPxhtkvzpDLphtTcgaJIRkyk9VvTkWZxihXsw0yZtDI898EcWzrqL_6jUjkpRGfqAakXSdypaw_OJcMXLB3qwTvx4I3Uy9FhJ8Jk2NHXYRJqQOT15tnHQsv_bv4O9sq4O6CJ75UnPFwFfRHvgfT3Np43YLzpiwJd4ApQcA8j1aaoQUvDDNqsaGOAeE5GAPrHkG0-5pacCQSPlOhumVCMdbjA"/>
+<img class="w-10 h-10 rounded-full border-2 border-background-dark" data-alt="User avatar 3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvN4h3zss3wcbHQanE0j5NyAsxK6ICOZ67LHfp8PPqfMefWsf8KtSISfMdLL55Va_w-A8AuPilV-bQ1ZMFW4_M8Nq_pZWRFbTbhStQbyrzy4URTCOwmVXiG_b5pYMMjv8yDSCkQpksMAnmWtFt8bXZZBy5KS0sE_2vwGeXJAQbHkLsclx56dkmDwLPOP7ZThXLAmooP1DOAM9CL5sKF2JjuLHaBxfO4z29PEmX3EdhVY0HiJcUniIRzdOLH_KiHsEC6Ys0RGCgrKg"/>
+</div>
+<p class="text-sm text-slate-400">Junte-se a <span class="text-white font-bold">+12,000</span> alunos ativos</p>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<!-- 3D Logo Layout Representation -->
+<div class="relative w-full aspect-square max-w-[500px] flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full"></div>
+<div class="relative z-10 w-64 h-64 bg-background-dark border-4 border-primary shadow-[0_0_50px_rgba(168,85,247,0.4)] rounded-[2rem] transform rotate-12 flex flex-col items-center justify-center group">
+<div class="flex flex-col gap-4 text-primary group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl font-black">code</span>
+<div class="h-2 w-32 bg-primary/20 rounded-full overflow-hidden">
+<div class="h-full w-2/3 bg-python-green"></div>
+</div>
+</div>
+<!-- Glassmorphism Floating Cards -->
+<div class="absolute -top-10 -right-10 glass p-6 rounded-2xl shadow-2xl animate-bounce" style="animation-duration: 4s;">
+<div class="flex items-center gap-4">
+<div class="p-2 rounded-lg bg-python-green/20">
+<span class="material-symbols-outlined text-python-green">check_circle</span>
+</div>
+<div>
+<p class="text-xs text-slate-400">Exercício Completo</p>
+<p class="text-sm font-bold text-white">Pandas &amp; Data Science</p>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-6 -left-12 glass p-6 rounded-2xl shadow-2xl">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+</div>
+<code class="text-xs font-mono text-primary leading-relaxed">
+                                        def learn_python():<br/>
+                                          level = "Pro"<br/>
+                                          return level
+                                    </code>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-24 bg-background-dark/50 relative" id="features">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-20">
+<h2 class="text-primary font-bold tracking-widest uppercase text-sm mb-4">Tecnologia de Ponta</h2>
+<h3 class="text-4xl md:text-5xl font-black text-white">Por que escolher o PyLearn?</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="group p-8 rounded-3xl bg-slate-800/20 border border-slate-700/50 hover:border-primary/50 transition-all hover:-translate-y-2">
+<div class="size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</div>
+<h4 class="text-xl font-bold text-white mb-4">Interatividade Real</h4>
+<p class="text-slate-400 leading-relaxed">
+                            Escreva código direto no navegador com nosso editor inteligente. Feedback instantâneo para você nunca ficar travado.
+                        </p>
+</div>
+<!-- Feature 2 -->
+<div class="group p-8 rounded-3xl bg-slate-800/20 border border-slate-700/50 hover:border-primary/50 transition-all hover:-translate-y-2">
+<div class="size-14 rounded-2xl bg-python-green/10 flex items-center justify-center text-python-green mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</div>
+<h4 class="text-xl font-bold text-white mb-4">Foco em Projetos</h4>
+<p class="text-slate-400 leading-relaxed">
+                            Crie sistemas reais: de bots de Discord a aplicações Web escaláveis com Django e FastAPI. Construa seu portfólio.
+                        </p>
+</div>
+<!-- Feature 3 -->
+<div class="group p-8 rounded-3xl bg-slate-800/20 border border-slate-700/50 hover:border-primary/50 transition-all hover:-translate-y-2">
+<div class="size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<h4 class="text-xl font-bold text-white mb-4">Comunidade Global</h4>
+<p class="text-slate-400 leading-relaxed">
+                            Acesso exclusivo a mentores e networking com desenvolvedores de todo o mundo. Cresça em conjunto.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div class="max-w-2xl">
+<h3 class="text-4xl md:text-5xl font-black text-white mb-6">Aprovado por quem já chegou lá</h3>
+<p class="text-slate-400 text-lg">Histórias reais de alunos que transformaram suas carreiras através da nossa plataforma.</p>
+</div>
+<div class="flex gap-4">
+<button class="size-12 rounded-full border border-slate-700 flex items-center justify-center text-white hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="size-12 rounded-full border border-slate-700 flex items-center justify-center text-white hover:bg-primary transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="glass p-8 rounded-3xl">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+</div>
+<p class="text-white text-lg italic mb-8">"O PyLearn foi o divisor de águas. Saí do completo zero e hoje sou desenvolvedor backend em uma fintech."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all" data-alt="Student testimonial alex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_qceB8xayLktxyQ1Abz76bjuwbSaDdTc_epzAa5vtQ2UsKF7QuCRngNVfww5QJ7xBF0zosiymer-qH9OFzEprXCu27RkHPhxoCzLenI4uD1WS0g1FL3FVuDt3ri2p6xq5F4DJiyJUl1GLa-dBcEwoW4Uc_vn36vaQ5B5t823FOSzk3pqT6Ve5wvX8jJvXDGG6zQstuv6j7K9ub3pYSyf3UeGqjpYnr3gS7HffeipwOT0xHPmuf_5p516YfBNmZIq_K2myGOiKQds"/>
+<div>
+<h5 class="font-bold text-white">Alex Silva</h5>
+<p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Dev Backend @ Nubank</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="glass p-8 rounded-3xl border-primary/40">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+</div>
+<p class="text-white text-lg italic mb-8">"A metodologia baseada em projetos é sensacional. O feedback via IA agiliza muito o aprendizado."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all" data-alt="Student testimonial beatriz" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvjWXyCmylaKzIRLTwfC-DTdJ8LP6rpObAJv3yyXS3A88zvG3VtZrVwHQHG2YgclsmYOEgsrtffiAmtdxM5gN2DTnmnOuy3iEla6k7ddiIhIm5v-v28wfxUle4Ah1b3HDpki_feNtayXWoIrJfhToZBOVpbG2djuuYZusBBkoWno9sXcU4-TJIZagSc5uMWuG5L78hPn__Bmk_J-xO6lsz7yKtN7NvA_BaX2GrYn0L6_sC_bhN0L04FGTQ810yvsESg7VKzdX1IFs"/>
+<div>
+<h5 class="font-bold text-white">Beatriz Souza</h5>
+<p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Data Analyst @ Google</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="glass p-8 rounded-3xl">
+<div class="flex gap-1 mb-6">
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+<span class="material-symbols-outlined text-primary fill-1 text-sm">star</span>
+</div>
+<p class="text-white text-lg italic mb-8">"Melhor investimento que fiz. A comunidade é muito unida e os mentores são de altíssimo nível."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full grayscale hover:grayscale-0 transition-all" data-alt="Student testimonial ricardo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDVcMN9FVWTuSlvgxNqL6-cx1z8FcQg8f1OwWZ6CpdHxHIEStuSBmNj4aX_qEAO2wjvl_6WtdzbvTQa8VMZQmL-hhQVCn1RcLxwW0ocqyW6DP_uiJaXwqdTZnCRKfUOCthjyj6dV5QRuK--UqNWlyJtF4x4fmZh9gDs0g2w0HAGGClXesWVgI_LAbungDnlx5WPryE7vZotaxuZJ4mmCL0dJqclyHeHQ3O18-VmF_gJJEGpkdHQDByrLwVwxfm8Vaaal7zZz926FI"/>
+<div>
+<h5 class="font-bold text-white">Ricardo Mendes</h5>
+<p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Software Engineer @ Remote</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="relative bg-gradient-to-br from-primary to-purple-900 rounded-[3rem] p-12 md:p-24 overflow-hidden text-center">
+<div class="absolute inset-0 bg-[url('https://placeholder.pics/svg/1200')] opacity-10 mix-blend-overlay" data-alt="Abstract tech pattern"></div>
+<div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-8">
+<h2 class="text-4xl md:text-6xl font-black text-white tracking-tight">Pronto para escrever seu futuro em Python?</h2>
+<p class="text-primary-foreground/80 text-lg md:text-xl text-slate-200">Garanta sua vaga hoje com 30% de desconto na primeira mensalidade.</p>
+<div class="flex flex-col sm:flex-row gap-6 w-full justify-center">
+<button class="bg-python-green text-background-dark px-10 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-all shadow-xl">
+                                Quero Minha Vaga
+                            </button>
+<button class="bg-white/10 backdrop-blur text-white px-10 py-5 rounded-2xl font-bold text-xl hover:bg-white/20 transition-all">
+                                Ver Planos
+                            </button>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-300">
+<span class="material-symbols-outlined text-python-green">verified_user</span>
+                            7 dias de garantia incondicional
+                        </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="py-12 border-t border-slate-800">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">terminal</span>
+<span class="text-xl font-bold text-white">PyLearn</span>
+</div>
+<div class="flex gap-8 text-sm text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Termos</a>
+<a class="hover:text-primary transition-colors" href="#">Privacidade</a>
+<a class="hover:text-primary transition-colors" href="#">Discord</a>
+<a class="hover:text-primary transition-colors" href="#">Blog</a>
+</div>
+<p class="text-sm text-slate-500">© 2024 PyLearn Academy. Made with ❤️ for Pythonistas.</p>
+</div>
+</footer>
+</body></html>

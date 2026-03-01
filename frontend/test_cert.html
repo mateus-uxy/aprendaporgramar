@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viewer Test</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "accent": "#f97316",
+                        "background": "#0c0c0e",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Montserrat", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-foreground font-inter flex p-0 m-0">
+    <div id="viewerModal" class="w-full h-screen flex items-center justify-center p-6 pb-24">
+        <div
+            class="relative w-full max-w-5xl aspect-[1.41] bg-white text-zinc-900 shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden scale-100 transition-transform">
+            <!-- Decorative Border -->
+            <div class="absolute inset-0 border-[20px] border-[#f0f0f0]"></div>
+            <div class="absolute inset-8 border-2 border-primary/20"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-20 flex flex-col items-center justify-between text-center pb-12">
+                <!-- Header -->
+                <div class="space-y-6">
+                    <div
+                        class="size-24 bg-primary rounded-2xl flex items-center justify-center text-white mx-auto shadow-xl shadow-primary/20">
+                        <span class="material-symbols-outlined text-5xl">terminal</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h1 class="text-4xl font-black tracking-tighter uppercase italic text-zinc-800">Certificado de
+                            Mestria</h1>
+                        <p class="text-zinc-400 font-black text-[10px] uppercase tracking-[0.5em]">CodeForge Academy •
+                            Elite Program</p>
+                    </div>
+                </div>
+
+                <!-- Main Text -->
+                <div class="space-y-8">
+                    <p class="text-lg font-medium text-zinc-500 italic">Certificamos solenemente que para todos os
+                        devidos fins de conquista,</p>
+                    <h2 id="certStudentName"
+                        class="text-5xl font-black tracking-tighter text-zinc-900 underline decoration-primary decoration-4 underline-offset-8">
+                        ALEX SILVA RODRIGUES</h2>
+                    <p class="text-lg font-medium text-zinc-500 px-20 italic">
+                        concluiu com distinção máxima a trilha de especialização em
+                        <span id="certModuleName"
+                            class="text-primary font-black uppercase tracking-tight not-italic ml-1">PYTHON:
+                            FORGEAUTOMATION</span>,
+                        comprovando competência técnica em arquitetura de sistemas e automação modular.
+                    </p>
+                </div>
+
+                <!-- Footer Stats & Signatures -->
+                <div class="w-full grid grid-cols-3 items-end pt-12">
+                    <div class="space-y-2 text-left">
+                        <p class="text-[9px] font-black text-zinc-400 uppercase tracking-widest">Documento ID</p>
+                        <p id="certStudentCpf" class="text-sm font-bold font-mono">000.000.000-00</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-4">
+                        <div class="size-20 flex items-center justify-center opacity-20">
+                            <span class="material-symbols-outlined text-6xl">verified_user</span>
+                        </div>
+                        <p class="text-[8px] font-black text-zinc-300 uppercase tracking-[0.4em]">Autenticado Via
+                            Blockchain</p>
+                    </div>
+                    <div class="space-y-4 text-right">
+                        <div class="h-px w-40 bg-zinc-200 ml-auto"></div>
+                        <div class="space-y-1">
+                            <p class="text-[10px] font-black uppercase tracking-tighter">CodeForge Academy</p>
+                            <p class="text-[8px] font-bold text-zinc-400 uppercase tracking-widest">Diretoria de Mestria
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Absolute Texture Overlays -->
+            <div
+                class="absolute inset-0 pointer-events-none opacity-5 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')]">
+            </div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full blur-[100px]"></div>
+        </div>
+        <div class="absolute bottom-4 flex gap-4">
+            <button id="downloadBtn" onclick="testDownload()"
+                class="bg-white text-zinc-900 px-10 h-16 rounded-2xl font-black uppercase tracking-widest text-[10px] shadow-2xl flex items-center gap-3 hover:bg-zinc-100 transition-all">
+                <span class="material-symbols-outlined">download</span> Baixar PDF
+            </button>
+        </div>
+    </div>
+    <script>
+        async function testDownload() {
+            const viewer = document.querySelector("#viewerModal > div.relative.w-full.max-w-5xl");
+            const btn = document.getElementById("downloadBtn");
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Processando...';
+
+            try {
+                console.log("Starting html2canvas...");
+                const canvas = await html2canvas(viewer, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: true,
+                    backgroundColor: "#ffffff"
+                });
+                console.log("Canvas generated.");
+
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'px',
+                    format: [canvas.width, canvas.height]
+                });
+
+                pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+                console.log("Opening PDF in new window...");
+                // Instead of save, open locally
+                const blob = pdf.output('blob');
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank');
+                btn.innerHTML = originalText;
+            } catch (err) {
+                console.error("Erro ao gerar PDF:", err);
+                btn.innerHTML = "Erro: " + err.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

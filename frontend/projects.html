@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking do Aluno - CodeForge</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "accent": "#f97316",
+                        "background": "#0c0c0e",
+                        "foreground": "#ffffff",
+                    },
+                    fontFamily: {
+                        "inter": ["Montserrat", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-foreground font-inter selection:bg-primary/30 h-screen overflow-hidden flex flex-col pt-20">
+
+    <header
+        class="h-20 border-b border-zinc-900 flex items-center justify-between px-10 bg-[#020202] z-50 fixed top-0 w-full left-0">
+        <div class="flex items-center gap-3 font-black text-xl tracking-tighter cursor-pointer"
+            onclick="window.location.href='dashboard.html'">
+            <div class="bg-primary/20 p-2 rounded-xl border border-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-lg">arrow_back</span>
+            </div>
+            Base de Comando
+        </div>
+
+        <nav class="flex items-center gap-6">
+            <span
+                class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-500 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-amber-500/20">
+                <span class="material-symbols-outlined text-sm">social_leaderboard</span> Hall da Fama
+            </span>
+        </nav>
+    </header>
+
+    <main
+        class="flex-1 max-w-5xl mx-auto w-full px-8 py-16 flex flex-col overflow-y-auto custom-scrollbar relative z-10">
+
+        <!-- Top Header -->
+        <div class="text-center space-y-4 mb-20 relative">
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 blur-[150px] rounded-full pointer-events-none">
+            </div>
+
+            <h1
+                class="text-5xl md:text-6xl font-black text-white tracking-tighter uppercase italic leading-[1.1] relative z-10">
+                <span class="text-amber-500 not-italic">Lobo Solitário</span> Global
+            </h1>
+            <p class="text-zinc-500 font-medium text-lg md:text-xl max-w-2xl mx-auto relative z-10">
+                Lute pelo seu espaço. O Ranking rastreia o XP e o Streak diário de todos os discípulos da Forja.
+            </p>
+        </div>
+
+        <!-- Leaderboard Table Layout -->
+        <div
+            class="bg-[#0a0a0a] border border-zinc-900 rounded-[3rem] p-10 md:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10">
+
+            <div id="usersList" class="space-y-4">
+                <!-- Data populated dynamically via projects.js / api -->
+                <div
+                    class="p-20 text-center text-zinc-700 font-black uppercase tracking-widest border border-dashed border-zinc-900 rounded-[2rem] animate-pulse">
+                    Buscando Guerreiros na Base de Dados...
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/api.js?v=999v10"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                // Fetch me for identifying the user
+                const me = await api.getMe();
+
+                // Get all users from backend (this was inside projects.js concept)
+                // We're adapting the API to fetch global users ranking if endpoint exists. 
+                // Since PyLearn original used api.get("/admin/users") or similar logic:
+                const headers = { 'Content-Type': 'application/json' };
+                if (me) headers['email'] = me.email;
+
+                // Call custom search or just use existing admin endpoint as fallback for global ranks 
+                let users = [];
+                try {
+                    const res = await fetch(api.baseUrl + '/admin/users', { headers });
+                    if (res.ok) {
+                        users = await res.json();
+                    } else {
+                        // Create mock if not available to everyone
+                        throw new Error();
+                    }
+                } catch (e) {
+                    users = [
+                        { name: "Admin_Code", xp: 14500, tier: "PRO", streak: 120 },
+                        { name: "DevMaster", xp: 12200, tier: "PREMIUM", streak: 45 },
+                        { name: me.name || me.email.split('@')[0], xp: me.xp || 10, tier: me.subscription_tier || "FREE", streak: me.streak || 0, isMe: true }
+                    ];
+                }
+
+                // Sort by XP
+                users.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+
+                const container = document.getElementById("usersList");
+                container.innerHTML = "";
+
+                users.forEach((u, idx) => {
+                    const row = document.createElement("div");
+                    const rankStr = (idx === 0) ? "🥇" : (idx === 1) ? "🥈" : (idx === 2) ? "🥉" : `#${idx + 1}`;
+
+                    const isCurrentUser = (me && u.email === me.email) || u.isMe;
+
+                    row.className = `flex items-center justify-between p-6 px-8 rounded-[2rem] border transition-all ${isCurrentUser ? 'bg-primary/10 border-primary/30 shadow-[0_0_30px_rgba(19,127,236,0.1)]' : 'bg-zinc-950/50 border-zinc-900 hover:border-zinc-700 hover:bg-[#0c0c0e] hover:-translate-y-1'}`;
+
+                    row.innerHTML = `
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-zinc-900 rounded-[1.5rem] flex items-center justify-center font-black text-xl border border-zinc-800 shrink-0">
+                                ${rankStr}
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white flex items-center gap-2">
+                                    ${u.name || (u.email ? u.email.split('@')[0] : 'Forjador')}
+                                    ${isCurrentUser ? '<span class="bg-primary/20 text-primary text-[9px] px-2 py-0.5 rounded uppercase tracking-widest border border-primary/30">Você</span>' : ''}
+                                </h4>
+                                <div class="flex items-center gap-4 mt-1 text-xs font-black uppercase tracking-widest text-zinc-600">
+                                    <span>${u.subscription_tier || u.tier || 'FREE'}</span>
+                                    <span class="w-1 h-1 bg-zinc-800 rounded-full"></span>
+                                    <span>🔥 ${u.streak || 0} Dias</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-2xl font-black text-amber-500 italic uppercase">${(u.xp || 0)} XP</span>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+            } catch (e) {
+                console.error(e);
+            }
+        });
+    </script>
+</body>
+
+</html>

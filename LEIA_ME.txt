@@ -1,0 +1,21 @@
+===============================================
+       PYLEARN - A Plataforma de Ensino       
+            by DEV.Mateus                     
+===============================================
+
+COMO USAR PELA PRIMEIRA VEZ (E NAS PRÓXIMAS):
+-----------------------------------------------
+
+1. Apenas dê 2 CLIQUES no arquivo mágico chamado:
+   👉 "instalar_e_rodar.bat"
+
+2. Ele fará absolutamente tudo sozinho:
+   - Vai instalar as ferramentas do Python num ambiente seguro ("venv")
+   - Vai instalar as bibliotecas (FastAPI, Servidor, Banco de Dados Mágico)
+   - Vai ligar tanto o Backend quanto o site Frontend, e finalmente abrir o seu Chrome na página do curso.
+
+ATENÇÃO: Mantenha as janelinhas pretas (CMD) abertas enquanto estiver estudando. Quando terminar, é só fechar os quadradinhos pretos e o servidor desligará sua sessão em segurança!
+
+Dica: Este projeto não interfere no seu Windows. Se quiser desinstalar a vida toda, basta deletar a pasta inteira onde você deixou.
+
+Bons Estudos! 🚀
